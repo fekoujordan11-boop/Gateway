@@ -4,6 +4,7 @@ server:
 spring:
   application:
     name: GATEWAY-SERVICE
+
   cloud:
     gateway:
       routes:
@@ -11,12 +12,24 @@ spring:
           uri: lb://KYRIA-USER-MANAGEMENT
           predicates:
             - Path= /user/**
+          filters:
+            - AuthenticationFilter
+
+
+        - id: kyria-core
+          uri: lb://KYRIA-CORE-MANAGEMENT
+          predicates:
+            - Path= /kyria/**
+          filters:
+            - AuthenticationFilter
 
 
 #        - id: payment-service
 #          uri: lb://PAYMENT-SERVICE
 #          predicates:
 #            - Path= /payment/**
+#          filters:
+#            - AuthenticationFilter
 
 eureka:
   client:
