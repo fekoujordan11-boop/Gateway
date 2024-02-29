@@ -12,16 +12,16 @@ spring:
           uri: lb://KYRIA-USER-MANAGEMENT
           predicates:
             - Path= /user/**
-          filters:
-            - AuthenticationFilter
+#          filters:
+#            - AuthenticationFilter
 
 
         - id: kyria-core
           uri: lb://KYRIA-CORE-MANAGEMENT
           predicates:
             - Path= /kyria/**
-          filters:
-            - AuthenticationFilter
+#          filters:
+#            - AuthenticationFilter
 
 
 #        - id: payment-service
