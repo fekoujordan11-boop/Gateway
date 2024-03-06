@@ -11,6 +11,8 @@ public class RouteValidator {
 
     public static final List<String> openApiEndpoints = List.of(
             "/user/registerNewUser",
+            "/kyria/newBase",
+            "/kyria/license/type/all",
             "/user/authenticate",
             "/kyria/person/create",
             "/eureka"
