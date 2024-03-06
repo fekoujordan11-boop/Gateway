@@ -17,7 +17,7 @@ public class RouteValidator {
             "/kyria/person/create",
             "/eureka"
     );
-
+//
     public Predicate<ServerHttpRequest> isSecured =
             request -> openApiEndpoints
                     .stream()
