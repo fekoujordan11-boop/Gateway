@@ -19,7 +19,7 @@ public class GatewayConfig {
     @Bean
     public RouteLocator routes (RouteLocatorBuilder builder){
         return builder.routes()
-                .route("kyria-users", r -> r.path("/user/**")
+                .route("kyria-users", r -> r.path("/user/**","/role/**")
                         .filters(f -> f.filter(filter))
                         .uri("lb://KYRIA-USER-MANAGEMENT"))
 
